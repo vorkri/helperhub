@@ -1,0 +1,6 @@
+helperhub.db
+uploads/*
+!uploads/.gitkeep
+Copilot-Processing.md
+__pycache__/
+*.pyc

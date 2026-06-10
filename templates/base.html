@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ page_title }}</title>
+    <meta name="description" content="{{ page_description }}" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="app-body page-{{ active_page }}">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="top-strip">
+        <div class="top-strip__inner">
+          <a class="profile-chip" href="/my-profile" aria-label="Open My profile for Kristians Voronics">
+            <img class="profile-chip__avatar" src="/assets/profile-avatar.png" alt="" />
+            <span class="profile-chip__name">Kristians Voronics</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="main-header">
+        <a class="brand-lockup" href="/" aria-label="HelperHub home">
+          <span class="if-mark" aria-hidden="true"></span>
+          <span class="brand-copy">
+            <strong>HelperHub</strong>
+            <span>Internal expertise and peer help</span>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary">
+          <a class="main-nav__link{% if active_page == 'home' %} is-active{% endif %}" href="/">Overview</a>
+          <a class="main-nav__link{% if active_page == 'help' %} is-active{% endif %}" href="/help-requests">Help requests</a>
+          <a class="main-nav__link{% if active_page == 'experts' %} is-active{% endif %}" href="/knowledge-directory">Find an expert</a>
+          <a class="main-nav__link{% if active_page == 'patterns' %} is-active{% endif %}" href="/design-patterns">Design patterns</a>
+        </nav>
+
+        <a class="header-search-link" href="#page-search">
+          <span class="icon-mask icon-search button__icon" aria-hidden="true"></span>
+          <span>Search</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="main-content" class="page-shell">
+      {% block hero %}{% endblock %}
+
+      <section class="search-shell page-container" aria-label="Page search">
+        <label class="search-label" for="page-search">Search this page</label>
+        <div class="search-field">
+          <span class="icon-mask icon-search search-icon" aria-hidden="true"></span>
+          <input
+            id="page-search"
+            class="search-input"
+            type="search"
+            placeholder="{{ search_placeholder }}"
+            aria-describedby="page-search-help"
+          />
+          <button class="clear-search is-hidden" type="button" aria-label="Clear search">
+            ✕
+          </button>
+        </div>
+        <p id="page-search-help" class="field-help">
+          Search filters the visible cards and lists on the current page.
+        </p>
+      </section>
+
+      {% block content %}{% endblock %}
+    </main>
+
+    <a class="floating-chatbot-button" href="/ai-cards" aria-label="Chat with AI Helper Bot" title="Chat with AI Helper Bot">
+      <span class="icon-mask icon-chatbot" aria-hidden="true"></span>
+    </a>
+
+    <footer class="site-footer">
+      <div class="page-container site-footer__inner">
+        <p>HelperHub prototype shaped by If Design guidance for layout, cards, buttons, search, and breadcrumb patterns.</p>
+        <a href="/">Back to overview</a>
+      </div>
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

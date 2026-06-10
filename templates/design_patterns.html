@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block hero %}{% endblock %}
+
+{% block content %}
+  <section class="section page-container">
+    <div class="two-column">
+      <article class="card form-card">
+        <h2>Share a design pattern</h2>
+        <form class="stack js-pattern-form" id="pattern-form" novalidate enctype="multipart/form-data">
+          <div class="field">
+            <label for="pattern-author">Your name</label>
+            <input id="pattern-author" name="authorName" type="text" placeholder="e.g. Daniel L" />
+          </div>
+          <div class="field">
+            <label for="pattern-title">Pattern title <span aria-hidden="true">*</span></label>
+            <input id="pattern-title" name="title" type="text" placeholder="e.g. Modular monolith with shared identity services" required />
+          </div>
+          <div class="field">
+            <label for="pattern-summary">How it works <span aria-hidden="true">*</span></label>
+            <textarea id="pattern-summary" name="summary" rows="5" placeholder="Summarize the main flow, why the pattern is useful, and when to avoid it." required></textarea>
+          </div>
+          <div class="field">
+            <label for="pattern-upload">Upload diagram or drawing</label>
+            <input id="pattern-upload" name="drawing" type="file" accept="image/*" />
+            <p class="field-help">Images are stored locally in the workspace uploads folder.</p>
+          </div>
+          <p class="field-status is-hidden" id="pattern-form-feedback" role="status" aria-live="polite"></p>
+          <button class="button button-primary" type="submit">Publish pattern</button>
+        </form>
+      </article>
+
+      <div class="stack pattern-list-shell">
+        <div class="card empty-state" id="patterns-empty-state">
+          <h3>Loading architectural patterns</h3>
+          <p>Saved drawings and comments will appear here after the local database responds.</p>
+        </div>
+        <div class="stack" id="patterns-list" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

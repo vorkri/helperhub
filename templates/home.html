@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+
+{% block hero %}
+  <section class="home-hero page-container">
+    <div class="home-hero__copy">
+      <p class="eyebrow eyebrow-with-icon">
+        <span class="icon-mask icon-share-network" aria-hidden="true"></span>
+        <span>Internal enablement platform</span>
+      </p>
+      <h1>Find the right internal help faster</h1>
+      <p class="hero-copy">
+        HelperHub brings together help requests, expert discovery, reusable design
+        patterns, and AI-ready expertise cards in a cleaner structure that feels
+        closer to a real internal product.
+      </p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="/help-requests">Ask for help</a>
+        <a class="button button-secondary" href="/knowledge-directory">Find an expert</a>
+        <a class="button button-secondary" href="/design-patterns">Explore patterns</a>
+      </div>
+
+      <div class="feature-tile-grid" aria-label="Feature quick links">
+        <a class="feature-tile" href="/help-requests">
+          <span class="feature-tile__icon" aria-hidden="true">
+            <span class="icon-mask icon-help"></span>
+          </span>
+          <span class="feature-tile__title">Help requests</span>
+        </a>
+        <a class="feature-tile" href="/knowledge-directory">
+          <span class="feature-tile__icon" aria-hidden="true">
+            <span class="icon-mask icon-people"></span>
+          </span>
+          <span class="feature-tile__title">Find an expert</span>
+        </a>
+        <a class="feature-tile" href="/design-patterns">
+          <span class="feature-tile__icon" aria-hidden="true">
+            <span class="icon-mask icon-share-network"></span>
+          </span>
+          <span class="feature-tile__title">Design patterns</span>
+        </a>
+        <a class="feature-tile" href="/ai-cards">
+          <span class="feature-tile__icon" aria-hidden="true">
+            <span class="icon-mask icon-chatbot"></span>
+          </span>
+          <span class="feature-tile__title">Add a profile for AI Bot</span>
+        </a>
+      </div>
+    </div>
+
+    <aside class="home-hero__media" aria-label="Platform highlights">
+      <div class="hero-media-card">
+        <p class="eyebrow">What this release covers</p>
+        <ul class="hero-list">
+          <li>Separate page for each product area</li>
+          <li>Persistent design-pattern publishing with image uploads</li>
+          <li>Teams links on requests and expert profiles</li>
+          <li>Working local flows for requests, reputation, and AI cards</li>
+        </ul>
+      </div>
+      <div class="hero-media-stack" aria-hidden="true">
+        <div class="mini-surface">
+          <span class="mini-surface__label">Request</span>
+          <strong>Need Entra ID help</strong>
+          <span>Matched in Teams</span>
+        </div>
+        <div class="mini-surface">
+          <span class="mini-surface__label">Pattern</span>
+          <strong>Modular monolith</strong>
+          <span>32 votes</span>
+        </div>
+        <div class="mini-surface">
+          <span class="mini-surface__label">AI card</span>
+          <strong>Cloud platform architect</strong>
+          <span>Ready for matching</span>
+        </div>
+      </div>
+    </aside>
+  </section>
+{% endblock %}
+
+{% block content %}
+  <section class="section page-container">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Overview</p>
+        <h2>One focused page per task</h2>
+      </div>
+      <p class="section-description">
+        Each feature now has its own route so people can land directly on the job
+        they need to do instead of navigating a large combined page.
+      </p>
+    </div>
+
+    <div class="stats-grid">
+      <article class="card metric-card" data-searchable="help requests support queue">
+        <p class="metric-value" id="metric-help-count">0</p>
+        <h3>Open help requests</h3>
+        <p>Requests waiting for review, helper comments, or a Teams hand-off.</p>
+      </article>
+      <article class="card metric-card" data-searchable="experts skills directory knowledge">
+        <p class="metric-value" id="metric-expert-count">0</p>
+        <h3>Discoverable experts</h3>
+        <p>People who have added skills, platforms, and technologies they support.</p>
+      </article>
+      <article class="card metric-card" data-searchable="patterns architecture votes comments">
+        <p class="metric-value" id="metric-pattern-count">0</p>
+        <h3>Pattern entries</h3>
+        <p>Architecture ideas with uploaded visuals, discussion, and voting.</p>
+      </article>
+      <article class="card metric-card" data-searchable="ai cards matching availability">
+        <p class="metric-value" id="metric-ai-count">0</p>
+        <h3>AI cards</h3>
+        <p>Structured records a future assistant can use for expert matching.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section page-container" id="platform-principles">
+    <div class="two-column">
+      <article class="card action-card" data-searchable="platform principles simple clear teams direct">
+        <p class="eyebrow">Design direction</p>
+        <h3>Simple, direct, and enterprise-friendly</h3>
+        <ul class="hero-list">
+          <li>One clear primary action per card</li>
+          <li>Direct page-level navigation instead of heavy in-page tabs</li>
+          <li>Consistent card height and width inside each section</li>
+          <li>Search and breadcrumb patterns kept visible and predictable</li>
+        </ul>
+      </article>
+
+      <article class="card action-card" data-searchable="entry points links navigation quick actions">
+        <p class="eyebrow">Main entry points</p>
+        <div class="stack compact-stack">
+          <a class="button button-secondary full-width" href="/help-requests">Go to help requests</a>
+          <a class="button button-secondary full-width" href="/knowledge-directory">Go to knowledge directory</a>
+          <a class="button button-secondary full-width" href="/design-patterns">Go to design patterns</a>
+          <a class="button button-secondary full-width" href="/ai-cards">Go to AI cards</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section page-container">
+    <div class="two-column">
+      <article class="card" data-searchable="leaderboard reputation stars accepted helps">
+        <div class="section-heading compact">
+          <div>
+            <p class="eyebrow">Leaderboard</p>
+            <h3>Top helpers</h3>
+          </div>
+        </div>
+        <ol class="leaderboard-list" id="leaderboard-list"></ol>
+      </article>
+
+      <article class="card" data-searchable="activity recent updates comments votes registrations">
+        <div class="section-heading compact">
+          <div>
+            <p class="eyebrow">Recent activity</p>
+            <h3>What changed recently</h3>
+          </div>
+        </div>
+        <ul class="activity-list" id="activity-list"></ul>
+      </article>
+    </div>
+  </section>
+{% endblock %}

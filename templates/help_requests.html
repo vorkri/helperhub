@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block hero %}{% endblock %}
+
+{% block content %}
+  <section class="section page-container">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Help requests</p>
+        <h1>Questions and answers</h1>
+      </div>
+      <button
+        class="button button-primary"
+        id="toggle-help-request-form"
+        type="button"
+        aria-controls="help-request-form-shell"
+        aria-expanded="false"
+      >
+        Create help request
+      </button>
+    </div>
+    <article class="card form-card is-hidden" id="help-request-form-shell">
+      <h2>Create help request</h2>
+      <form class="stack js-help-request-form" id="help-request-form" novalidate>
+        <div class="field">
+          <label for="requester-name">Your name</label>
+          <input id="requester-name" name="requesterName" type="text" placeholder="e.g. Annika R" />
+        </div>
+        <div class="field">
+          <label for="request-contact">Teams email or contact</label>
+          <input id="request-contact" name="requesterContact" type="text" placeholder="e.g. annika.r@example.com" />
+        </div>
+        <div class="field">
+          <label for="request-title">Title <span aria-hidden="true">*</span></label>
+          <input id="request-title" name="title" type="text" placeholder="e.g. Need help with Entra group-based licensing" required />
+        </div>
+        <div class="field">
+          <label for="request-category">Category</label>
+          <select id="request-category" name="category">
+            <option>Cloud</option>
+            <option>O365</option>
+            <option>Entra ID</option>
+            <option>On-prem AD</option>
+            <option>SQL</option>
+            <option>Server</option>
+            <option>F5</option>
+            <option>Network</option>
+            <option>Custom</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="request-description">Description <span aria-hidden="true">*</span></label>
+          <textarea id="request-description" name="description" rows="6" placeholder="Describe the blocker, what has been tried, and the outcome you need." required></textarea>
+        </div>
+        <fieldset class="field">
+          <legend>Preferred next step</legend>
+          <div class="checkbox-row">
+            <label><input type="checkbox" name="openToChat" checked /> Open to Teams chat</label>
+            <label><input type="checkbox" name="openToCall" /> Open to call</label>
+            <label><input type="checkbox" name="needsSuggestions" /> Need next-step suggestions only</label>
+          </div>
+        </fieldset>
+        <p class="field-status is-hidden" id="help-request-feedback" role="status" aria-live="polite"></p>
+        <div class="form-actions">
+          <button class="button button-primary" type="submit">Post request</button>
+          <button class="button button-secondary" type="reset">Clear form</button>
+        </div>
+      </form>
+    </article>
+    <article class="card request-list-shell">
+      <div class="request-list-toolbar">
+        <div>
+          <h2>Browse help requests</h2>
+          <p class="section-description">Use the page search and switch between open and closed questions.</p>
+        </div>
+        <div class="tabs-bar" role="tablist" aria-label="Help request status">
+          <button class="tab-button js-help-request-tab is-active" id="help-tab-open" type="button" role="tab" aria-selected="true" aria-controls="help-request-list-panel" data-help-request-tab="open">
+            Open questions
+          </button>
+          <button class="tab-button js-help-request-tab" id="help-tab-closed" type="button" role="tab" aria-selected="false" aria-controls="help-request-list-panel" data-help-request-tab="closed">
+            Closed questions
+          </button>
+        </div>
+      </div>
+      <div class="stack" id="help-request-list-panel" role="tabpanel" aria-labelledby="help-tab-open">
+        <div class="stack" id="help-request-list" aria-live="polite"></div>
+      </div>
+    </article>
+  </section>
+{% endblock %}
