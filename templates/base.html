@@ -13,10 +13,24 @@
     <header class="site-header">
       <div class="top-strip">
         <div class="top-strip__inner">
-          <a class="profile-chip" href="/my-profile" aria-label="Open My profile for Kristians Voronics">
-            <img class="profile-chip__avatar" src="/assets/profile-avatar.png" alt="" />
-            <span class="profile-chip__name">Kristians Voronics</span>
-          </a>
+          <div class="profile-menu js-profile-menu">
+            <button
+              class="profile-chip profile-chip--button js-profile-menu-toggle"
+              type="button"
+              aria-label="Open profile menu for Kristians Voronics"
+              aria-expanded="false"
+              aria-controls="profile-menu-panel"
+            >
+              <img class="profile-chip__avatar" src="/assets/profile-avatar.png" alt="" />
+              <span class="profile-chip__name">Kristians Voronics</span>
+            </button>
+            <div class="profile-menu__panel is-hidden js-profile-menu-panel" id="profile-menu-panel" role="menu" aria-label="My profile menu">
+              <a class="profile-menu__item js-profile-menu-item{% if active_page == 'my-expert-profile' %} is-active{% endif %}" role="menuitem" href="/my-expert-profile">My expert profile</a>
+              <a class="profile-menu__item js-profile-menu-item{% if active_page == 'my-requests' %} is-active{% endif %}" role="menuitem" href="/my-requests">My requests</a>
+              <a class="profile-menu__item js-profile-menu-item{% if active_page == 'my-design-patterns' %} is-active{% endif %}" role="menuitem" href="/my-design-patterns">My design patterns</a>
+              <a class="profile-menu__item js-profile-menu-item{% if active_page in ['simulate-sso', 'knowledge-survey'] %} is-active{% endif %}" role="menuitem" href="/simulate-entra-sso">First-time Entra SSO</a>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -34,44 +48,42 @@
           <a class="main-nav__link{% if active_page == 'help' %} is-active{% endif %}" href="/help-requests">Help requests</a>
           <a class="main-nav__link{% if active_page == 'experts' %} is-active{% endif %}" href="/knowledge-directory">Find an expert</a>
           <a class="main-nav__link{% if active_page == 'patterns' %} is-active{% endif %}" href="/design-patterns">Design patterns</a>
+          <a class="main-nav__link{% if active_page == 'ai-cards' %} is-active{% endif %}" href="/ai-cards#helper-bot-shell">
+            <span class="icon-mask icon-chatbot button__icon" aria-hidden="true"></span>
+            <span>Helper Bot</span>
+          </a>
         </nav>
 
-        <a class="header-search-link" href="#page-search">
-          <span class="icon-mask icon-search button__icon" aria-hidden="true"></span>
-          <span>Search</span>
-        </a>
       </div>
     </header>
 
     <main id="main-content" class="page-shell">
       {% block hero %}{% endblock %}
 
-      <section class="search-shell page-container" aria-label="Page search">
-        <label class="search-label" for="page-search">Search this page</label>
-        <div class="search-field">
-          <span class="icon-mask icon-search search-icon" aria-hidden="true"></span>
-          <input
-            id="page-search"
-            class="search-input"
-            type="search"
-            placeholder="{{ search_placeholder }}"
-            aria-describedby="page-search-help"
-          />
-          <button class="clear-search is-hidden" type="button" aria-label="Clear search">
-            ✕
-          </button>
-        </div>
-        <p id="page-search-help" class="field-help">
-          Search filters the visible cards and lists on the current page.
-        </p>
-      </section>
+      {% if active_page not in ["home", "ai-cards", "simulate-sso", "knowledge-survey", "experts"] %}
+        <section class="search-shell page-container" aria-label="Page search">
+          <label class="search-label" for="page-search">Search this page</label>
+          <div class="search-field">
+            <span class="icon-mask icon-search search-icon" aria-hidden="true"></span>
+            <input
+              id="page-search"
+              class="search-input"
+              type="search"
+              placeholder="Search by title or description"
+              aria-describedby="page-search-help"
+            />
+            <button class="clear-search is-hidden" type="button" aria-label="Clear search">
+              ✕
+            </button>
+          </div>
+          <p id="page-search-help" class="field-help">
+            Filters cards on this page by title and description.
+          </p>
+        </section>
+      {% endif %}
 
       {% block content %}{% endblock %}
     </main>
-
-    <a class="floating-chatbot-button" href="/ai-cards" aria-label="Chat with AI Helper Bot" title="Chat with AI Helper Bot">
-      <span class="icon-mask icon-chatbot" aria-hidden="true"></span>
-    </a>
 
     <footer class="site-footer">
       <div class="page-container site-footer__inner">

@@ -1,20 +1,84 @@
 {% extends "base.html" %}
 
-{% block hero %}{% endblock %}
+{% block hero %}
+  <section class="subpage-hero page-container">
+    <div>
+      <p class="eyebrow eyebrow-with-icon">
+        <span class="icon-mask icon-share-network" aria-hidden="true"></span>
+        <span>Architecture knowledge base</span>
+      </p>
+      <h1>Browse design patterns</h1>
+      <p class="hero-copy">
+        Discover proven internal architecture patterns, filter by domain and products, and use likes plus Q&A to highlight the most helpful solutions.
+      </p>
+      <div class="hero-actions">
+        <button class="button button-primary" id="toggle-pattern-form" type="button" aria-controls="pattern-form-shell" aria-expanded="false">
+          <span class="icon-mask icon-share-network button__icon" aria-hidden="true"></span>
+          <span>Share a design pattern</span>
+        </button>
+        <a class="button button-secondary" href="#patterns-browse-section">Browse patterns</a>
+      </div>
+    </div>
+  </section>
+{% endblock %}
 
 {% block content %}
   <section class="section page-container">
-    <div class="two-column">
-      <article class="card form-card">
+    <article class="card form-card is-hidden" id="pattern-form-shell">
         <h2>Share a design pattern</h2>
         <form class="stack js-pattern-form" id="pattern-form" novalidate enctype="multipart/form-data">
           <div class="field">
             <label for="pattern-author">Your name</label>
-            <input id="pattern-author" name="authorName" type="text" placeholder="e.g. Daniel L" />
+            <div class="profile-inline pattern-author-preview">
+              <img class="profile-chip__avatar" id="pattern-author-avatar" src="/assets/profile-avatar.png" alt="" />
+              <input
+                id="pattern-author"
+                name="authorName"
+                type="text"
+                value="Kristians Voronics"
+                readonly
+                aria-readonly="true"
+                class="is-auto-filled"
+              />
+            </div>
+          </div>
+          <div class="field">
+            <label for="pattern-team">Team who built this <span aria-hidden="true">*</span></label>
+            <input id="pattern-team" name="teamName" type="text" placeholder="e.g. Core Identity Team" required />
           </div>
           <div class="field">
             <label for="pattern-title">Pattern title <span aria-hidden="true">*</span></label>
-            <input id="pattern-title" name="title" type="text" placeholder="e.g. Modular monolith with shared identity services" required />
+            <input id="pattern-title" name="title" type="text" placeholder="e.g. Event-driven incident triage with Teams bridge" required />
+          </div>
+          <div class="field">
+            <label for="pattern-category">Domain</label>
+            <select id="pattern-category" name="category">
+              <option>Architecture</option>
+              <option>Integration</option>
+              <option>Security</option>
+              <option>Data</option>
+              <option>Operations</option>
+            </select>
+          </div>
+          <div class="field">
+            <div class="field-label-row">
+              <label for="pattern-products">Products and tools involved</label>
+              <button
+                class="icon-button icon-button--sm"
+                id="analyze-pattern-image"
+                type="button"
+                disabled
+                aria-label="Analyze uploaded picture with AI to auto-generate products and tools"
+                title="Analyze picture with AI"
+              >
+                <span class="icon-mask icon-chatbot" aria-hidden="true"></span>
+              </button>
+            </div>
+            <input id="pattern-products" name="products" type="text" placeholder="e.g. Entra ID, Microsoft Teams, Azure DevOps, Confluence" />
+            <div class="stack ai-analysis-shell">
+              <p class="field-status is-hidden" id="pattern-ai-analysis-status" role="status" aria-live="polite"></p>
+              <div class="chip-list is-hidden" id="pattern-ai-suggestions" aria-label="AI suggested products"></div>
+            </div>
           </div>
           <div class="field">
             <label for="pattern-summary">How it works <span aria-hidden="true">*</span></label>
@@ -22,21 +86,65 @@
           </div>
           <div class="field">
             <label for="pattern-upload">Upload diagram or drawing</label>
-            <input id="pattern-upload" name="drawing" type="file" accept="image/*" />
+            <input id="pattern-upload" name="drawing" type="file" accept="image/*,.svg" />
             <p class="field-help">Images are stored locally in the workspace uploads folder.</p>
           </div>
           <p class="field-status is-hidden" id="pattern-form-feedback" role="status" aria-live="polite"></p>
           <button class="button button-primary" type="submit">Publish pattern</button>
         </form>
-      </article>
+    </article>
 
-      <div class="stack pattern-list-shell">
-        <div class="card empty-state" id="patterns-empty-state">
-          <h3>Loading architectural patterns</h3>
-          <p>Saved drawings and comments will appear here after the local database responds.</p>
+    <article class="card pattern-toolbar-card">
+      <div class="pattern-toolbar">
+        <div class="button-row">
+          <button class="button button-secondary" id="pattern-filter-button" type="button" aria-expanded="false" aria-controls="pattern-filter-panel">
+            <span class="icon-mask icon-search button__icon" aria-hidden="true"></span>
+            <span>Filters</span>
+          </button>
+          <button class="button button-secondary" id="pattern-products-button" type="button" aria-expanded="false" aria-controls="pattern-products-panel">
+            <span class="icon-mask icon-people button__icon" aria-hidden="true"></span>
+            <span>Products</span>
+          </button>
         </div>
-        <div class="stack" id="patterns-list" aria-live="polite"></div>
+        <div class="field pattern-sort-field">
+          <label for="pattern-sort">Sort patterns</label>
+          <select id="pattern-sort" name="sortPatterns">
+            <option value="date">Newest first</option>
+            <option value="likes">Most liked</option>
+          </select>
+        </div>
       </div>
+      <div class="pattern-filter-panels">
+        <fieldset class="field pattern-filter-panel is-hidden" id="pattern-filter-panel">
+          <legend>Filter by domain</legend>
+          <div class="checkbox-row">
+            <label><input type="checkbox" name="patternCategory" value="Architecture" /> Architecture</label>
+            <label><input type="checkbox" name="patternCategory" value="Integration" /> Integration</label>
+            <label><input type="checkbox" name="patternCategory" value="Security" /> Security</label>
+            <label><input type="checkbox" name="patternCategory" value="Data" /> Data</label>
+            <label><input type="checkbox" name="patternCategory" value="Operations" /> Operations</label>
+          </div>
+        </fieldset>
+        <fieldset class="field pattern-filter-panel is-hidden" id="pattern-products-panel">
+          <legend>Filter by products</legend>
+          <div class="checkbox-row">
+            <label><input type="checkbox" name="patternProduct" value="Entra ID" /> Entra ID</label>
+            <label><input type="checkbox" name="patternProduct" value="Microsoft Teams" /> Microsoft Teams</label>
+            <label><input type="checkbox" name="patternProduct" value="Azure App Service" /> Azure App Service</label>
+            <label><input type="checkbox" name="patternProduct" value="Azure SQL" /> Azure SQL</label>
+            <label><input type="checkbox" name="patternProduct" value="Azure DevOps" /> Azure DevOps</label>
+            <label><input type="checkbox" name="patternProduct" value="Confluence" /> Confluence</label>
+          </div>
+        </fieldset>
+      </div>
+    </article>
+
+    <div class="stack pattern-list-shell" id="patterns-browse-section">
+      <div class="card empty-state" id="patterns-empty-state">
+        <h3>Loading architectural patterns</h3>
+        <p>Saved drawings, likes, and Q&A will appear here after the local database responds.</p>
+      </div>
+      <div class="pattern-grid" id="patterns-list" aria-live="polite"></div>
     </div>
   </section>
 {% endblock %}

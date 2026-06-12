@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block hero %}
+  <section class="subpage-hero page-container">
+    <div>
+      <p class="eyebrow eyebrow-with-icon">
+        <span class="icon-mask icon-people" aria-hidden="true"></span>
+        <span>My profile</span>
+      </p>
+      <h1>My expert profile</h1>
+      <p class="hero-copy">
+        Keep your skills and availability current so people can find and contact you quickly.
+      </p>
+      <div class="hero-actions">
+        <a class="button button-secondary" href="/my-requests">My requests</a>
+        <a class="button button-secondary" href="/my-design-patterns">My design patterns</a>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+
+{% block content %}
+  <section class="section page-container">
+    <article class="card form-card">
+      <h2>My expert profile</h2>
+      <form class="stack js-expert-form" id="expert-profile-form" novalidate data-default-name="Kristians Voronics" data-default-role="Seniour Cloud Engineer" data-default-contact="Kristians.Voronics@if.lv">
+        <div class="field">
+          <label for="expert-name">Name <span aria-hidden="true">*</span></label>
+          <input id="expert-name" name="name" type="text" placeholder="e.g. Sara J" required />
+        </div>
+        <div class="field">
+          <label for="expert-role">Role</label>
+          <input id="expert-role" name="role" type="text" placeholder="e.g. Senior frontend engineer" />
+        </div>
+        <div class="field">
+          <label for="expert-skills">Skills and tools <span aria-hidden="true">*</span></label>
+          <textarea id="expert-skills" name="skills" rows="4" placeholder="e.g. React, TypeScript, Teams integration, Microsoft Graph" required></textarea>
+        </div>
+        <fieldset class="field availability-fieldset">
+          <legend>Availability</legend>
+          <div class="availability-days" aria-label="Available days">
+            <label class="choice-chip" for="availability-mon">
+              <input id="availability-mon" name="availabilityDays" type="checkbox" value="Mon" />
+              <span>Mon</span>
+            </label>
+            <label class="choice-chip" for="availability-tue">
+              <input id="availability-tue" name="availabilityDays" type="checkbox" value="Tue" />
+              <span>Tue</span>
+            </label>
+            <label class="choice-chip" for="availability-wed">
+              <input id="availability-wed" name="availabilityDays" type="checkbox" value="Wed" />
+              <span>Wed</span>
+            </label>
+            <label class="choice-chip" for="availability-thu">
+              <input id="availability-thu" name="availabilityDays" type="checkbox" value="Thu" />
+              <span>Thu</span>
+            </label>
+            <label class="choice-chip" for="availability-fri">
+              <input id="availability-fri" name="availabilityDays" type="checkbox" value="Fri" />
+              <span>Fri</span>
+            </label>
+          </div>
+          <div class="availability-time-grid">
+            <div class="field">
+              <label for="expert-availability-start">From</label>
+              <input id="expert-availability-start" name="availabilityStart" type="time" />
+            </div>
+            <div class="field">
+              <label for="expert-availability-end">Until</label>
+              <input id="expert-availability-end" name="availabilityEnd" type="time" />
+            </div>
+          </div>
+          <p class="field-help">Select the weekdays and hours when people can expect a response.</p>
+        </fieldset>
+        <div class="field">
+          <label for="expert-contact">Teams email or contact <span aria-hidden="true">*</span></label>
+          <input id="expert-contact" name="contact" type="text" placeholder="e.g. sara.j@example.com" required />
+        </div>
+        <p class="field-status is-hidden" id="expert-form-feedback" role="status" aria-live="polite"></p>
+        <div class="button-row">
+          <button class="button button-primary" type="submit">Save profile</button>
+          <button class="button button-secondary js-delete-expert-profile" type="button">Remove profile</button>
+        </div>
+      </form>
+    </article>
+  </section>
+{% endblock %}

@@ -1,23 +1,39 @@
 {% extends "base.html" %}
 
-{% block hero %}{% endblock %}
+{% block hero %}
+  <section class="subpage-hero page-container">
+    <div>
+      <p class="eyebrow eyebrow-with-icon">
+        <span class="icon-mask icon-help" aria-hidden="true"></span>
+        <span>Help requests</span>
+      </p>
+      <h1>Questions and answers</h1>
+      <p class="hero-copy">
+        Ask for help in the right domain, get responses quickly, and move into Teams chat or calls when needed.
+      </p>
+      <div class="hero-actions">
+        <button
+          class="button button-primary"
+          id="toggle-help-request-form"
+          type="button"
+          aria-controls="help-request-form-shell"
+          aria-expanded="false"
+        >
+          Create help request
+        </button>
+        <a class="button button-secondary" href="#help-requests-browse-section">Browse questions</a>
+      </div>
+    </div>
+  </section>
+{% endblock %}
 
 {% block content %}
   <section class="section page-container">
     <div class="section-heading">
       <div>
         <p class="eyebrow">Help requests</p>
-        <h1>Questions and answers</h1>
+        <h2>Questions and answers</h2>
       </div>
-      <button
-        class="button button-primary"
-        id="toggle-help-request-form"
-        type="button"
-        aria-controls="help-request-form-shell"
-        aria-expanded="false"
-      >
-        Create help request
-      </button>
     </div>
     <article class="card form-card is-hidden" id="help-request-form-shell">
       <h2>Create help request</h2>
@@ -31,10 +47,6 @@
           <input id="request-contact" name="requesterContact" type="text" placeholder="e.g. annika.r@example.com" />
         </div>
         <div class="field">
-          <label for="request-title">Title <span aria-hidden="true">*</span></label>
-          <input id="request-title" name="title" type="text" placeholder="e.g. Need help with Entra group-based licensing" required />
-        </div>
-        <div class="field">
           <label for="request-category">Category</label>
           <select id="request-category" name="category">
             <option>Cloud</option>
@@ -45,14 +57,24 @@
             <option>Server</option>
             <option>F5</option>
             <option>Network</option>
-            <option>Custom</option>
+            <option>Other</option>
           </select>
         </div>
-        <div class="field">
+        <div class="field" id="request-title-field">
+          <label for="request-title">Title <span aria-hidden="true">*</span></label>
+          <input id="request-title" name="title" type="text" placeholder="e.g. Need help with Entra group-based licensing" required />
+        </div>
+        <article class="card help-contact-card is-hidden" id="request-contact-guidance" aria-live="polite">
+          <p class="eyebrow" id="request-contact-guidance-category">Team contact guidance</p>
+          <h3 id="request-contact-guidance-title">Contact the right team</h3>
+          <p id="request-contact-guidance-copy"></p>
+          <ul class="stack help-contact-list" id="request-contact-guidance-list"></ul>
+        </article>
+        <div class="field" id="request-description-field">
           <label for="request-description">Description <span aria-hidden="true">*</span></label>
           <textarea id="request-description" name="description" rows="6" placeholder="Describe the blocker, what has been tried, and the outcome you need." required></textarea>
         </div>
-        <fieldset class="field">
+        <fieldset class="field" id="request-next-step-field">
           <legend>Preferred next step</legend>
           <div class="checkbox-row">
             <label><input type="checkbox" name="openToChat" checked /> Open to Teams chat</label>
@@ -61,13 +83,13 @@
           </div>
         </fieldset>
         <p class="field-status is-hidden" id="help-request-feedback" role="status" aria-live="polite"></p>
-        <div class="form-actions">
+        <div class="form-actions" id="help-request-form-actions">
           <button class="button button-primary" type="submit">Post request</button>
           <button class="button button-secondary" type="reset">Clear form</button>
         </div>
       </form>
     </article>
-    <article class="card request-list-shell">
+    <article class="card request-list-shell" id="help-requests-browse-section">
       <div class="request-list-toolbar">
         <div>
           <h2>Browse help requests</h2>

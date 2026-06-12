@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block hero %}
+  <section class="subpage-hero page-container">
+    <div>
+      <p class="eyebrow eyebrow-with-icon">
+        <span class="icon-mask icon-people" aria-hidden="true"></span>
+        <span>Knowledge survey</span>
+      </p>
+      <h1>Do you want to share your knowledge?</h1>
+      <p class="hero-copy">
+        This short survey decides whether you should be listed in Find an expert so colleagues
+        can discover your company-relevant product, tooling, and technical skills.
+      </p>
+    </div>
+  </section>
+{% endblock %}
+
+{% block content %}
+  <section class="section page-container">
+    <article class="card form-card onboarding-card">
+      <p class="eyebrow">Step 2 of 2</p>
+      <h2>Help others find the right expert faster</h2>
+      <p>
+        Share the topics you can teach and explain. Example: “I have built an iOS and Android
+        app integrated with Azure Cosmos DB.”
+      </p>
+
+      <form class="stack" id="knowledge-survey-form" novalidate>
+        <fieldset class="availability-fieldset">
+          <legend>Do you want to be listed under Find an expert?</legend>
+          <div class="availability-options">
+            <label>
+              <input type="radio" name="shareKnowledge" value="yes" required />
+              <span>Yes, add me to Find an expert</span>
+            </label>
+            <label>
+              <input type="radio" name="shareKnowledge" value="no" />
+              <span>No, not right now</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="survey-name">Person / name</label>
+          <input id="survey-name" name="name" type="text" required />
+        </div>
+
+        <div class="field">
+          <label for="survey-role">Role</label>
+          <input id="survey-role" name="role" type="text" required />
+        </div>
+
+        <div class="field">
+          <label for="survey-contact">Email</label>
+          <input id="survey-contact" name="contact" type="email" required />
+        </div>
+
+        <fieldset class="availability-fieldset">
+          <legend>Knowledge items (projects, tools, company know-how, or anything relevant)</legend>
+          <div class="stack" id="survey-knowledge-items"></div>
+          <div class="button-row">
+            <button class="button button-secondary" id="add-knowledge-item" type="button">Add knowledge item</button>
+          </div>
+          <p class="field-help">Add one or more items. Each item can include a short title and optional description.</p>
+        </fieldset>
+
+        <div class="field">
+          <label for="survey-additional-expertise">Additional expertise or experience</label>
+          <textarea
+            id="survey-additional-expertise"
+            name="additionalExpertise"
+            rows="3"
+            placeholder="I have built an iOS and Android app integrated with Azure Cosmos DB."
+          ></textarea>
+        </div>
+
+        <fieldset class="availability-fieldset">
+          <legend>Knowledge-sharing commitment</legend>
+          <div class="availability-options">
+            <label>
+              <input id="survey-willing-to-teach" type="checkbox" name="willingToTeach" value="yes" />
+              <span>I am willing to teach and explain this knowledge to colleagues.</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="survey-availability">Preferred availability</label>
+          <input id="survey-availability" name="availability" type="text" placeholder="Weekdays 09:00-12:00 CET" />
+        </div>
+
+        <p class="field-status is-hidden" id="knowledge-survey-status" data-tone="neutral" aria-live="polite"></p>
+
+        <div class="button-row">
+          <button class="button button-primary" type="submit">Publish expert profile</button>
+          <a class="button button-secondary" href="/knowledge-directory">Skip for now</a>
+        </div>
+      </form>
+    </article>
+  </section>
+{% endblock %}

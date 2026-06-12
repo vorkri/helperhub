@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block hero %}
+  <section class="subpage-hero page-container">
+    <div>
+      <p class="eyebrow eyebrow-with-icon">
+        <span class="icon-mask icon-people" aria-hidden="true"></span>
+        <span>First-time sign-in</span>
+      </p>
+      <h1>Simulate Microsoft Entra ID sign-in</h1>
+      <p class="hero-copy">
+        Use this onboarding step to simulate the first SSO sign-in flow before the
+        knowledge sharing survey.
+      </p>
+    </div>
+  </section>
+{% endblock %}
+
+{% block content %}
+  <section class="section page-container">
+    <article class="card form-card onboarding-card">
+      <p class="eyebrow">Step 1 of 2</p>
+      <h2>Continue with your Entra account</h2>
+      <p>
+        Click the button below to open the simulated Entra sign-in window. Any account
+        value can be used for this prototype flow.
+      </p>
+      <div class="button-row">
+        <button class="button button-primary" id="launch-sso-button" type="button">Open Entra sign-in</button>
+      </div>
+    </article>
+  </section>
+
+  <dialog class="sso-dialog" id="entra-sso-dialog" aria-labelledby="entra-sso-title">
+    <form class="stack" id="entra-sso-form" method="dialog">
+      <div>
+        <p class="eyebrow">Microsoft Entra ID</p>
+        <h2 id="entra-sso-title">Sign in</h2>
+      </div>
+      <div class="field">
+        <label for="entra-sso-account">Email, phone, or Skype</label>
+        <input id="entra-sso-account" name="account" type="text" required autocomplete="username" />
+      </div>
+      <p class="field-help">For this prototype, any account value continues the flow.</p>
+      <p class="field-status is-hidden" id="entra-sso-status" data-tone="neutral" aria-live="polite"></p>
+      <div class="button-row">
+        <button class="button button-primary" type="submit">Next</button>
+        <button class="button button-secondary" id="entra-sso-cancel" type="button">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+{% endblock %}

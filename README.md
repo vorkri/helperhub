@@ -9,14 +9,15 @@ Interactive prototype for an internal knowledge-sharing and peer-help platform.
 - Knowledge-sharing / expert directory
 - Reputation leaderboard
 - Teams deep links from requests and expert cards
-- Architectural design patterns area
-- Local SQLite-backed storage for architectural patterns and comments
-- Image upload support for architectural drawings
+- Architectural design patterns browse area (Azure Architecture style inspired)
+- Local SQLite-backed storage for architectural patterns, likes, comments, and metadata
+- Image upload support for architectural drawings (PNG, JPG, GIF, WebP, SVG)
 - AI chatbot card area
 - LocalStorage-backed help requests, expert profiles, AI cards, and activity feed
+- First-time Entra SSO simulation and a knowledge-sharing survey that can enroll users into the expert directory
 - Separate feature pages for overview, help requests, knowledge directory, design patterns, and AI cards
-- Shared search shell and If-inspired routed navigation
-- Knowledge directory filters, skill chips, and trust-guidance panels aligned to the attached design brief
+- If-inspired routed navigation with page-level search on feature pages
+- Knowledge directory filters, keyword skill search, one-star-per-user logic, and per-expert good feedback
 
 ## Design basis
 
@@ -50,14 +51,18 @@ http://localhost:4173
 - `/help-requests` - help request intake and helper responses
 - `/help-requests` also includes a hidden request composer plus open/closed Q&A tabs with accepted-answer flows
 - `/knowledge-directory` - expertise directory, ratings, and Teams links
-- `/knowledge-directory` also includes a Helper Bot shortcut
-- `/my-profile` - personal knowledge profile editing from the avatar menu
-- `/design-patterns` - persisted architecture patterns, votes, comments, and uploads
-- `/ai-cards` - AI-ready expertise cards
+- Helper Bot is available in the main navigation menu
+- `/my-expert-profile` - personal knowledge profile editing from the profile menu
+- `/my-requests` - personal request management (edit/delete your own requests)
+- `/my-design-patterns` - personal design-pattern management (edit/delete your own patterns)
+- `/design-patterns` - persisted architecture patterns with filter and product buttons, sorting (likes/date), comments/Q&A, and uploads
+- `/ai-cards` - Helper Bot assistant experience
+- `/simulate-entra-sso` - first-time Entra sign-in simulation
+- `/knowledge-survey` - onboarding survey for expert-directory enrollment
 
 ### Local storage
 
-- `helperhub.db` stores architectural patterns, votes, and comments.
+- `helperhub.db` stores architectural patterns (team/category/products), likes, and comments.
 - `uploads/` stores diagram images that are attached to patterns.
 - The app seeds two starter patterns the first time the database is created.
 

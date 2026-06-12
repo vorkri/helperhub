@@ -7,9 +7,9 @@
         <span class="icon-mask icon-people" aria-hidden="true"></span>
         <span>My profile</span>
       </p>
-      <h1>Update your knowledge profile</h1>
+      <h1>My requests, patterns, and expert profile</h1>
       <p class="hero-copy">
-        Keep your role, skills, availability, and Teams contact current so other people can find you.
+        Manage your own help requests, review design patterns you published, and keep your expert profile up to date.
       </p>
     </div>
   </section>
@@ -17,9 +17,35 @@
 
 {% block content %}
   <section class="section page-container">
+    <article class="card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">My requests</p>
+          <h2>Requests I created</h2>
+        </div>
+        <p class="section-description">Only your requests are shown here. You can edit or delete them.</p>
+      </div>
+      <div class="stack" id="my-help-requests-list" aria-live="polite"></div>
+    </article>
+  </section>
+
+  <section class="section page-container">
+    <article class="card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">My design patterns</p>
+          <h2>Patterns I shared</h2>
+        </div>
+        <p class="section-description">This shows architecture patterns where you are the author.</p>
+      </div>
+      <div class="stack" id="my-patterns-list" aria-live="polite"></div>
+    </article>
+  </section>
+
+  <section class="section page-container">
     <div class="stack">
       <article class="card form-card">
-        <h2>Add or update a knowledge profile</h2>
+        <h2>My expert profile</h2>
         <form class="stack js-expert-form" id="expert-profile-form" novalidate data-default-name="Kristians Voronics" data-default-role="Seniour Cloud Engineer" data-default-contact="Kristians.Voronics@if.lv">
           <div class="field">
             <label for="expert-name">Name <span aria-hidden="true">*</span></label>

@@ -1,53 +1,42 @@
 {% extends "base.html" %}
 
-{% block hero %}
-  <section class="subpage-hero page-container">
-    <div>
-      <p class="eyebrow eyebrow-with-icon">
-        <span class="icon-mask icon-chatbot" aria-hidden="true"></span>
-        <span>Add a profile for AI Bot</span>
-      </p>
-      <h1>Keep your HelperHub profile up to date</h1>
-      <p class="hero-copy">
-        Save the role, skills, and availability details an assistant can use to
-        connect people to the right expert.
-      </p>
-    </div>
-  </section>
-{% endblock %}
+{% block hero %}{% endblock %}
 
 {% block content %}
   <section class="section page-container">
-    <div class="two-column">
-      <article class="card form-card">
-        <h2>Register or update your HelperHub profile</h2>
-        <form class="stack js-ai-card-form" id="ai-card-form" novalidate>
-          <div class="field">
-            <label for="ai-name">Person / name <span aria-hidden="true">*</span></label>
-            <input id="ai-name" name="name" type="text" placeholder="e.g. Elin R" required />
-          </div>
-          <div class="field">
-            <label for="ai-role">Role</label>
-            <input id="ai-role" name="role" type="text" placeholder="e.g. Network specialist" />
-          </div>
-          <div class="field">
-            <label for="ai-skills">Task or skill willing to share <span aria-hidden="true">*</span></label>
-            <input id="ai-skills" name="primarySkill" type="text" placeholder="e.g. F5 troubleshooting, Azure landing zones" required />
-          </div>
-          <div class="field">
-            <label for="ai-expertise">Additional expertise</label>
-            <textarea id="ai-expertise" name="additionalExpertise" rows="4" placeholder="Extra domains, compliance knowledge, or platform ownership areas."></textarea>
-          </div>
-          <div class="field">
-            <label for="ai-contact">Preferred contact method or availability</label>
-            <input id="ai-contact" name="contact" type="text" placeholder="e.g. Teams chat weekdays 08:00-12:00 CET" />
-          </div>
-          <p class="field-status is-hidden" id="ai-card-feedback" role="status" aria-live="polite"></p>
-          <button class="button button-primary" type="submit">Save HelperHub profile</button>
-        </form>
-      </article>
+    <article id="helper-bot-shell" class="card support-card helper-bot-shell" data-searchable="helper bot chat ownership team expert process lookup ai assistant">
+      <div class="helper-bot-shell__header">
+        <p class="eyebrow eyebrow-with-icon">
+          <span class="icon-mask icon-chatbot" aria-hidden="true"></span>
+          <span>Helper Bot assistant</span>
+        </p>
+        <h2>Ask ownership and expertise questions</h2>
+        <p>
+          Ask who owns a service, who can help with a specific skill, or which team handles a process.
+          The bot responds with likely contacts, confidence, and next actions.
+        </p>
+      </div>
 
-      <div class="stack" id="ai-card-list" aria-live="polite"></div>
-    </div>
+      <div class="helper-bot-prompts" id="helper-bot-prompts" aria-label="Suggested prompts"></div>
+
+      <div class="helper-bot-log stack" id="helper-bot-log" aria-live="polite"></div>
+      <p class="field-status is-hidden" id="helper-bot-status" role="status" aria-live="polite"></p>
+
+      <form class="helper-bot-form" id="helper-bot-form" novalidate>
+        <label class="sr-only" for="helper-bot-input">Ask Helper Bot</label>
+        <input
+          id="helper-bot-input"
+          name="message"
+          type="text"
+          placeholder="e.g. Who owns API gateway policy exceptions?"
+          autocomplete="off"
+          required
+        />
+        <button class="button button-primary" type="submit">
+          <span class="icon-mask icon-chatbot button__icon" aria-hidden="true"></span>
+          <span>Ask bot</span>
+        </button>
+      </form>
+    </article>
   </section>
 {% endblock %}

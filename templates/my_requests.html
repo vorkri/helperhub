@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block hero %}
+  <section class="subpage-hero page-container">
+    <div>
+      <p class="eyebrow eyebrow-with-icon">
+        <span class="icon-mask icon-help" aria-hidden="true"></span>
+        <span>My profile</span>
+      </p>
+      <h1>My requests</h1>
+      <p class="hero-copy">
+        Review, edit, or remove the help requests you created.
+      </p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="/help-requests">Add a new request</a>
+        <a class="button button-secondary" href="/my-expert-profile">My expert profile</a>
+        <a class="button button-secondary" href="/my-design-patterns">My design patterns</a>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+
+{% block content %}
+  <section class="section page-container">
+    <article class="card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">My requests</p>
+          <h2>Requests I created</h2>
+        </div>
+        <p class="section-description">Only your requests are shown here. You can edit or delete them.</p>
+      </div>
+      <div class="stack" id="my-help-requests-list" aria-live="polite"></div>
+    </article>
+  </section>
+{% endblock %}

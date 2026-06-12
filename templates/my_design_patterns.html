@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block hero %}
+  <section class="subpage-hero page-container">
+    <div>
+      <p class="eyebrow eyebrow-with-icon">
+        <span class="icon-mask icon-share-network" aria-hidden="true"></span>
+        <span>My profile</span>
+      </p>
+      <h1>My design patterns</h1>
+      <p class="hero-copy">
+        Manage the design patterns you published and keep them updated.
+      </p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="/design-patterns">Add a new pattern</a>
+        <a class="button button-secondary" href="/my-expert-profile">My expert profile</a>
+        <a class="button button-secondary" href="/my-requests">My requests</a>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+
+{% block content %}
+  <section class="section page-container">
+    <article class="card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">My design patterns</p>
+          <h2>Patterns I shared</h2>
+        </div>
+        <p class="section-description">Edit details or remove patterns you no longer want to keep visible.</p>
+      </div>
+      <div class="stack" id="my-patterns-list" aria-live="polite"></div>
+    </article>
+  </section>
+{% endblock %}

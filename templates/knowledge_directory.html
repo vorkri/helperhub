@@ -13,12 +13,8 @@
         then move quickly into Teams.
       </p>
       <div class="hero-actions">
-        <a class="button button-primary" href="#page-search">Find an expert</a>
-        <a class="button button-secondary" href="/ai-cards">
-          <span class="icon-mask icon-chatbot button__icon" aria-hidden="true"></span>
-          <span>Chat with Helper Bot</span>
-        </a>
-        <a class="button button-secondary" href="/my-profile">Update my profile</a>
+        <a class="button button-primary" href="#experts-list">Find an expert</a>
+        <a class="button button-secondary" href="/my-expert-profile">Update my profile</a>
       </div>
     </div>
   </section>
@@ -39,6 +35,10 @@
     <article class="card directory-toolbar" aria-label="Expert directory filters">
       <div class="filter-grid">
         <div class="field">
+          <label for="skill-keyword-filter">Search by skill keyword</label>
+          <input id="skill-keyword-filter" name="skillKeyword" type="search" placeholder="Cosmos DB, Entra, iOS, network..." />
+        </div>
+        <div class="field">
           <label for="skill-filter">Skill or tool area</label>
           <select id="skill-filter" name="skillFilter">
             <option value="">All skills</option>
@@ -56,7 +56,7 @@
         </div>
       </div>
       <p class="field-help">
-        Use the page search for names and keywords, and these filters for quick narrowing.
+        Use keyword search, skill area, and availability filters to narrow experts quickly.
       </p>
     </article>
   </section>
@@ -81,7 +81,11 @@
       <h2>Update your own knowledge profile from the profile menu</h2>
       <p>
         Keep the directory focused on finding help. Use the profile in the top-right corner
-        to open <a class="text-link" href="/my-profile">My profile</a> and update your own profile details.
+        to open <a class="text-link" href="/my-expert-profile">My expert profile</a> and update your own profile details.
+      </p>
+      <p>
+        Need first-time onboarding? Start the
+        <a class="text-link" href="/simulate-entra-sso">Entra SSO and knowledge survey flow</a>.
       </p>
     </article>
   </section>
